@@ -1,0 +1,730 @@
+.bili-pick-toggle { cursor: pointer; }
+.bili-pick-toggle[aria-busy] { cursor: progress; }
+.bili-pick-toggle:focus-visible { outline: 2px solid #30745c; outline-offset: -2px; }
+
+.bili-counter-picked {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #daf1e6;
+  color: #15583e;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.bili-counter-sc {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fff0c7;
+  color: #854600;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bili-danmaku-counter {
+  position: fixed;
+  z-index: 2147483647;
+  top: clamp(8px, calc(100vh - 356px), 96px);
+  right: 20px;
+  display: flex;
+  width: min(620px, calc(100vw - 32px));
+  height: min(650px, calc(100vh - 112px));
+  min-height: min(340px, calc(100vh - 16px));
+  max-height: min(650px, calc(100vh - 112px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(22, 38, 48, 0.14);
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 0 12px 32px rgba(17, 33, 42, 0.2);
+  color: #172b35;
+  font: 13px/1.45 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.bili-counter-header {
+  box-sizing: border-box;
+  cursor: move;
+  user-select: none;
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) max-content;
+  height: 56px;
+  min-height: 56px;
+  flex: 0 0 56px;
+  align-items: center;
+  column-gap: 10px;
+  padding: 6px 14px;
+  border-bottom: 1px solid #e8ece8;
+  background: #f4f7f2;
+}
+
+.bili-danmaku-counter.is-minimized {
+  height: 56px !important;
+  min-height: 56px;
+}
+
+.bili-danmaku-counter.is-minimized > :not(.bili-counter-header) {
+  display: none !important;
+}
+
+.bili-danmaku-counter.is-minimized .bili-counter-toggle,
+.bili-danmaku-counter.is-minimized .bili-counter-clear {
+  display: none;
+}
+
+.bili-danmaku-counter.is-minimized .bili-counter-actions {
+  margin-left: auto;
+}
+
+.bili-danmaku-counter.is-dragging {
+  cursor: grabbing;
+  opacity: 0.96;
+}
+
+.bili-counter-summary > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.bili-counter-header strong {
+  font-size: 14px;
+}
+
+.bili-counter-status,
+.bili-counter-summary span {
+  color: #6b797a;
+  font-size: 11px;
+}
+
+.bili-counter-title-block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bili-counter-status {
+  display: block;
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bili-counter-header strong,
+.bili-counter-status {
+  overflow: hidden;
+}
+
+.bili-counter-actions {
+  min-width: max-content;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.bili-counter-toggle,
+.bili-counter-minimize,
+.bili-counter-clear {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  padding: 5px 8px;
+}
+
+.bili-counter-minimize {
+  color: #647274;
+  white-space: nowrap;
+}
+
+.bili-counter-minimize:hover {
+  background: #e8ece8;
+  color: #27634b;
+}
+
+.bili-counter-toggle {
+  background: #e8f2ed;
+  color: #27634b;
+  white-space: nowrap;
+}
+
+.bili-counter-toggle:hover {
+  background: #dcebe2;
+}
+
+.bili-counter-toggle.is-paused {
+  background: #f7e9e5;
+  color: #a33b2c;
+}
+
+.bili-counter-toggle.is-paused:hover {
+  background: #f0dcd5;
+}
+
+.bili-counter-clear {
+  color: #647274;
+}
+
+.bili-counter-clear:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.bili-counter-clear:hover {
+  background: #e8ece8;
+  color: #a33b2c;
+}
+
+.bili-counter-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e8ece8;
+}
+
+.bili-counter-summary strong {
+  color: #d54d37;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.bili-counter-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e8ece8;
+  color: #465858;
+  font-size: 12px;
+}
+
+.bili-counter-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.bili-counter-filters input {
+  margin: 0;
+  accent-color: #27634b;
+}
+
+.bili-counter-ranking-section > .bili-counter-filters {
+  gap: 6px 10px;
+  padding: 4px 0 8px;
+}
+
+.bili-counter-sidebar {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid #e8ece8;
+}
+
+.bili-counter-sidebar .bili-counter-ranking-section {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.bili-counter-ranking-section > .bili-counter-ranking-list {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.bili-counter-section.bili-counter-voice-section {
+  box-sizing: border-box;
+  border-top: 1px solid #e8ece8;
+  height: 128px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  padding: 6px 14px 8px;
+}
+
+.bili-counter-filters.bili-voice-llm {
+  padding: 4px 0;
+  border: 0;
+  gap: 3px 8px;
+}
+
+.bili-voice-llm [data-analysis-error] { color: #a33c36; }
+
+.bili-voice-status {
+  margin: 2px 0 4px;
+  color: #647274;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.bili-voice-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bili-counter-voice-section .bili-voice-heading h3 {
+  min-width: 0;
+  margin: 4px 0;
+}
+
+.bili-voice-actions {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.bili-voice-actions button {
+  border: 1px solid #c8d8cf;
+  border-radius: 4px;
+  background: #e8f2ed;
+  color: #27634b;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 7px;
+}
+
+.bili-voice-actions button:disabled { opacity: .55; cursor: default; }
+.bili-counter-voice-section [hidden] { display: none !important; }
+.bili-voice-transcripts {
+  flex: 1 1 0;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.35;
+}
+
+.bili-voice-transcripts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+}
+
+.bili-voice-transcripts li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bili-voice-corrected {
+  margin-right: 6px;
+  color: #21634b;
+  font-size: 0.9em;
+}
+
+.bili-voice-transcripts li time {
+  flex: 0 0 auto;
+  color: #87918f;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bili-danmaku-counter .bili-counter-content {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(150px, 0.9fr);
+  overflow: hidden;
+}
+
+.bili-resize-handle {
+  position: absolute;
+  z-index: 2;
+  display: block;
+}
+
+.bili-resize-n,
+.bili-resize-s {
+  right: 8px;
+  left: 8px;
+  height: 7px;
+}
+
+.bili-resize-n { top: -3px; cursor: ns-resize; }
+.bili-resize-s { bottom: -3px; cursor: ns-resize; }
+
+.bili-resize-e,
+.bili-resize-w {
+  top: 8px;
+  bottom: 8px;
+  width: 7px;
+}
+
+.bili-resize-e { right: -3px; cursor: ew-resize; }
+.bili-resize-w { left: -3px; cursor: ew-resize; }
+
+.bili-resize-ne,
+.bili-resize-nw,
+.bili-resize-se,
+.bili-resize-sw {
+  width: 12px;
+  height: 12px;
+}
+
+.bili-resize-ne { top: -4px; right: -4px; cursor: nesw-resize; }
+.bili-resize-nw { top: -4px; left: -4px; cursor: nwse-resize; }
+.bili-resize-se { right: -4px; bottom: -4px; cursor: nwse-resize; }
+.bili-resize-sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
+
+.bili-counter-section {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 14px 8px;
+}
+
+.bili-counter-section + .bili-counter-section {
+  border-left: 1px solid #e8ece8;
+}
+
+.bili-counter-sidebar .bili-counter-section + .bili-counter-section {
+  border-left: 0;
+}
+
+.bili-counter-section h3 {
+  margin: 8px 0 4px;
+  color: #465858;
+  font-size: 12px;
+}
+
+.bili-ranking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+
+.bili-ranking-heading .bili-ranking-switch {
+  border: 1px solid #badcca;
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: #27634b;
+  background: #eff9f3;
+  font: 12px/1.4 "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+
+.bili-ranking-heading .bili-ranking-switch:hover {
+  background: #daf1e6;
+  border-color: #6ca88c;
+}
+
+.bili-counter-latest-list,
+.bili-counter-ranking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bili-counter-latest-list li,
+.bili-counter-ranking-list li {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #edf0ec;
+}
+
+.bili-counter-latest-list li {
+  display: block;
+  padding: 7px 0;
+}
+
+.bili-counter-latest-list li:has(> .bili-counter-picked),
+.bili-history-list li:has(> p > .bili-counter-picked),
+.replay-timeline-list p:has(> .bili-counter-picked) {
+  background-color: #ffe1ed;
+  border-radius: 5px;
+  padding-inline: 6px;
+}
+
+.bili-counter-latest-list li:has(> .bili-counter-picked) .bili-counter-latest-time,
+.bili-history-list li:has(> p > .bili-counter-picked) time {
+  color: #805267;
+}
+
+.bili-counter-latest-message {
+  display: inline;
+  margin: 0 0 0 4px;
+  color: #172b35;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bili-counter-name.bili-counter-latest-name {
+  color: #687975;
+  font-size: 12px;
+}
+
+.bili-counter-latest-time {
+  display: block;
+  margin-top: 2px;
+  color: #87918f;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bili-counter-latest-list li:last-child,
+.bili-counter-ranking-list li:last-child {
+  border-bottom: 0;
+}
+
+.bili-counter-name {
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bili-counter-name:hover {
+  color: #bd4936;
+  text-decoration: underline;
+}
+
+button.bili-counter-user-label[data-tier] {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  background: transparent;
+  color: #656b73;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.bili-counter-user-label:hover span { text-decoration: underline; }
+.bili-counter-user-label span { color: #656b73; }
+.bili-counter-user-label[data-tier="舰长"] span { color: #1464c0; }
+.bili-counter-user-label[data-tier="提督"] span { color: #823ac0; }
+.bili-counter-user-label[data-tier="总督"] span { color: #c52c39; }
+
+.bili-counter-name:focus-visible,
+.bili-history-close:focus-visible {
+  outline: 2px solid #bd4936;
+  outline-offset: 2px;
+}
+
+.bili-counter-latest-list li strong,
+.bili-counter-ranking-list li strong,
+.replay-ranking-list li strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 28px;
+  color: #d54d37;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.bili-counter-empty {
+  padding: 18px 14px;
+  color: #7d8988;
+  text-align: center;
+}
+
+.bili-counter-empty[hidden] {
+  display: none;
+}
+
+.bili-history-dialog.bili-history-side-panel {
+  position: fixed;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(22, 38, 48, 0.16);
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 0 18px 56px rgba(17, 33, 42, 0.22);
+  color: #172b35;
+  padding: 0;
+}
+
+.bili-history-dialog.bili-history-side-panel[hidden] {
+  display: none;
+}
+
+.bili-history-dialog {
+  display: flex;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(78vh, 720px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(22, 38, 48, 0.16);
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 0 18px 56px rgba(17, 33, 42, 0.28);
+  color: #172b35;
+  font: 13px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif;
+  padding: 0;
+}
+
+.bili-history-header {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e8ece8;
+  background: #f4f7f2;
+  padding: 10px 16px;
+}
+
+.bili-history-header > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.bili-history-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.bili-history-order {
+  max-width: 112px;
+  border: 1px solid #d6ded7;
+  border-radius: 4px;
+  background: #fff;
+  color: #465858;
+  font: inherit;
+  padding: 5px 6px;
+}
+
+.bili-history-title {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bili-history-summary {
+  color: #6b797a;
+  font-size: 11px;
+}
+
+.bili-history-close {
+  flex: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #647274;
+  cursor: pointer;
+  font: inherit;
+  padding: 6px 8px;
+}
+
+.bili-history-close:hover {
+  background: #e8ece8;
+}
+
+.bili-history-list {
+  min-height: 0;
+  overflow: auto;
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px;
+}
+
+.bili-history-list li {
+  border-bottom: 1px solid #edf0ec;
+  padding: 11px 0;
+}
+
+.bili-history-list li:last-child {
+  border-bottom: 0;
+}
+
+.bili-history-list time {
+  color: #788483;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bili-history-list p {
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+
+.bili-history-empty {
+  color: #7d8988;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.bili-history-emoji {
+  display: inline;
+  color: #9b4a31;
+  font-weight: 600;
+}
+
+.bili-history-empty[hidden] {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .bili-voice-heading { align-items: flex-start; }
+  .bili-voice-actions { gap: 4px; }
+  .bili-voice-actions button { padding: 4px 5px; }
+
+  .bili-counter-header {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 6px;
+  }
+
+  .bili-danmaku-counter {
+    right: 12px;
+    width: min(620px, calc(100vw - 24px));
+  }
+
+  .bili-danmaku-counter .bili-counter-content {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+
+  .bili-counter-sidebar {
+    height: min(42vh, 320px);
+    flex: 0 0 min(42vh, 320px);
+    border-left: 0;
+  }
+
+  .bili-counter-section + .bili-counter-section {
+    border-top: 1px solid #e8ece8;
+    border-left: 0;
+  }
+}

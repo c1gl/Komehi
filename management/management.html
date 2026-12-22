@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../icons/icon32.png">
+  <title>Komehi - 场次管理与互动统计</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="management.css">
+  <link rel="stylesheet" href="session-stats.css">
+</head>
+<body>
+  <main class="management-shell">
+    <aside class="management-sidebar">
+      <header class="management-header">
+        <div>
+          <strong>数据管理</strong>
+          <span>IndexedDB 本地记录</span>
+        </div>
+        <button id="delete-all" class="danger-button" type="button">清空全部数据</button>
+      </header>
+      <button type="button" id="analysis-open">捡弹幕与纠偏 · 配置 API</button>
+      <dialog id="analysis-dialog" aria-labelledby="analysis-title">
+        <form id="analysis-form">
+          <h2 id="analysis-title">纠偏与捡弹幕判断</h2>
+          <div class="analysis-profiles">
+            <select id="analysis-profile" aria-label="选择 API 配置"></select>
+            <button type="button" id="analysis-new">新增</button>
+            <button type="button" id="analysis-copy">复制</button>
+            <button type="button" id="analysis-delete">删除</button>
+          </div>
+          <p>应用后，所有已开启 LLM 的直播间和下一次回放重算将使用该配置。各直播间的开关独立。</p>
+          <label>配置名称<input name="profileName" maxlength="60" placeholder="留空使用模型名称" autocomplete="off"></label>
+          <p>启用后将向所选服务发送主播名、当前转写、最近 10 句前文和最近 90 秒内最多 100 条弹幕（含用户名、粉丝牌和 SC）。不发送 UID、音频或声纹。调用可能产生费用。</p>
+          <label>OpenAI 兼容 API 地址<input name="base" type="url" placeholder="https://example.com/v1" autocomplete="off"></label>
+          <label>模型名称<input name="model" type="text" placeholder="服务商提供的模型 ID"></label>
+          <label><input name="disableThinking" type="checkbox" checked> 请求关闭思考模式</label>
+          <p>测试连接和直播分析均使用此设置。若接口不支持关闭思考，可取消勾选以使用模型默认设置。</p>
+          <label>API Key<input name="key" type="password" autocomplete="off" placeholder="无鉴权的本地服务可留空"></label>
+          <p>密钥仅保存在本机扩展存储中，未加密。测试只发送模拟内容。</p>
+          <output role="status"></output>
+          <footer>
+            <button type="button" id="analysis-test">测试连接</button>
+            <button type="button" id="analysis-close">关闭</button>
+            <button type="button" id="analysis-save">仅保存</button>
+            <button type="submit" id="analysis-apply">保存并应用</button>
+          </footer>
+        </form>
+      </dialog>
+      <div id="room-list" class="room-list"></div>
+    </aside>
+    <section class="replay-pane">
+      <div id="replay-empty" class="replay-empty">
+        <strong>选择一个直播场次</strong>
+        <span>可按直播间与场次回看弹幕统计</span>
+      </div>
+      <div id="replay-container" class="replay-container"></div>
+    </section>
+  </main>
+
+  <script src="../speech/voice-config.js"></script>
+  <script src="../speech/capture/file-capture.js"></script>
+  <script src="voice-manager.js"></script>
+  <script src="../content/message-filter.js"></script>
+  <script src="../content/ranking.js"></script>
+  <script src="interaction-stats.js"></script>
+  <script src="session-stats.js"></script>
+  <script src="../analysis/llm.js"></script>
+  <script src="../background/pick-relations.js"></script>
+  <script src="../background/database.js"></script>
+  <script src="../analysis/replay.js"></script>
+  <script src="replay-analysis.js"></script>
+  <script src="replay-review.js"></script>
+  <script src="analysis-settings.js"></script>
+  <script src="../content/user-label.js"></script>
+  <script src="management.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "cross_origin_opener_policy": { "value": "same-origin" },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "name": "Komehi - 弹幕互动分析",
+  "short_name": "Komehi",
+  "version": "0.1.0",
+  "version_name": "0.1.0 Beta",
+  "description": "自动化分析直播过程主播捡弹幕情况。实时统计 Bilibili 直播弹幕，按场次归档。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "24": "icons/icon24.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://live.bilibili.com/*",
+    "https://api.live.bilibili.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*", "http://[::1]/*"],
+  "permissions": [
+    "offscreen",
+    "storage"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background/entry.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "Komehi - 打开场次管理与互动统计"
+  },
+  "options_page": "management/management.html",
+  "content_scripts": [
+    {
+      "matches": ["https://live.bilibili.com/*"],
+      "run_at": "document_start",
+      "js": ["content/danmaku-parser.js", "content/chat-stream.js", "content/live-panel.js"]
+    },
+    {
+      "matches": ["https://live.bilibili.com/*"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true,
+      "js": ["content/socket-observer.js"]
+    },
+    {
+      "matches": ["https://live.bilibili.com/*"],
+      "js": [
+        "content/message-filter.js",
+        "content/ranking.js",
+        "content/user-label.js",
+        "content/panel-view.js",
+        "speech/voice-config.js",
+        "speech/capture/player-capture.js",
+        "speech/capture/file-capture.js",
+        "speech/capture/controller.js",
+        "content/entry.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "speech/capture/pcm-worklet.js",
+        "content/brotli/brotli_dec_wasm.js",
+        "content/brotli/brotli_dec_wasm_bg.wasm"
+      ],
+      "matches": ["https://live.bilibili.com/*"]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "runtimeFiles": [
+    "speech/voice-config.js",
+    "speech/models/sherpa/runtime/assets/sherpa-onnx-wasm-web.js",
+    "speech/models/sherpa/runtime/assets/sherpa-onnx-wasm-web.wasm",
+    "speech/models/sherpa/runtime/assets/sherpa-onnx-asr.js",
+    "speech/offscreen/offscreen.html",
+    "speech/offscreen/offscreen.js",
+    "speech/capture/pcm-worklet.js",
+    "content/live-panel.js",
+    "speech/capture/player-capture.js",
+    "speech/capture/file-capture.js",
+    "speech/capture/controller.js",
+    "speech/models/catalog.js",
+    "speech/models/sherpa/loader.js",
+    "speech/asr/sensevoice.js",
+    "speech/pipeline/recognition.js",
+    "speech/offscreen/inference-worker.js",
+    "speech/offscreen/asr-worker.js",
+    "speech/models/ort/ort.wasm.min.js",
+    "speech/models/ort/ort-wasm-simd-threaded.mjs",
+    "speech/models/ort/ort-wasm-simd-threaded.wasm",
+    "speech/pipeline/dsp.js",
+    "speech/models/ten-vad/ten_vad.js",
+    "speech/models/ten-vad/ten_vad.wasm",
+    "speech/pipeline/ten-vad.js",
+    "speech/pipeline/enrollment.js",
+    "speech/pipeline/enrollment-quality.js",
+    "speech/pipeline/primary-vad.js"
+  ]
+}
